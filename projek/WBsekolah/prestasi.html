@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prestasi - SMA Negeri 1 Nusantara</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.achievement-section {
+    background:#fff;
+}
+
+.achievement-intro {
+    text-align:center;
+    max-width:750px;
+    margin:auto;
+}
+
+.achievement-intro h2 {
+    font-family:Poppins,sans-serif;
+    color:#1e293b;
+    font-size:clamp(30px,4vw,44px);
+    margin:18px 0;
+}
+
+.achievement-intro h2 span {
+    color:#1976d2;
+}
+
+.achievement-intro p {
+    color:#64748b;
+    line-height:1.8;
+}
+
+.achievement-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+    margin-top:55px;
+}
+
+.achievement-card {
+    border:1px solid #e2e8f0;
+    border-radius:20px;
+    overflow:hidden;
+    background:#fff;
+    transition:.3s;
+}
+
+.achievement-card:hover {
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(13,71,161,.13);
+}
+
+.achievement-image {
+    height:230px;
+    overflow:hidden;
+}
+
+.achievement-image img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.achievement-card:hover img {
+    transform:scale(1.06);
+}
+
+.achievement-content {
+    padding:24px;
+}
+
+.achievement-badge {
+    display:inline-block;
+    padding:7px 11px;
+    border-radius:8px;
+    background:#e3f2fd;
+    color:#1976d2;
+    font-size:11px;
+    font-weight:700;
+}
+
+.achievement-content h3 {
+    font-family:Poppins,sans-serif;
+    color:#1e293b;
+    font-size:18px;
+    line-height:1.5;
+}
+
+.achievement-content p {
+    color:#64748b;
+    font-size:13px;
+    line-height:1.7;
+}
+
+.achievement-meta {
+    color:#1976d2;
+    font-size:13px;
+    font-weight:600;
+}
+
+.achievement-stats {
+    background:#f8fafc;
+}
+
+.achievement-stat-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.achievement-stat {
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:18px;
+    padding:25px;
+    text-align:center;
+}
+
+.achievement-stat i {
+    color:#1976d2;
+    font-size:25px;
+    margin-bottom:10px;
+}
+
+.achievement-stat strong {
+    display:block;
+    color:#0d47a1;
+    font-family:Poppins,sans-serif;
+    font-size:28px;
+}
+
+.achievement-stat span {
+    color:#64748b;
+    font-size:13px;
+}
+
+@media(max-width:900px) {
+    .achievement-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .achievement-stat-grid {
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px) {
+    .achievement-grid,
+    .achievement-stat-grid {
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+<div class="container nav-container">
+
+<a href="index.html" class="logo">
+
+<div class="logo-icon">
+<i class="fas fa-school"></i>
+</div>
+
+<div class="logo-text">
+<span class="logo-title">SMA NEGERI 1</span>
+<span class="logo-subtitle">NUSANTARA</span>
+</div>
+
+</a>
+
+<nav class="nav-menu" id="navMenu">
+
+<a href="index.html" class="nav-link">Home</a>
+<a href="profil.html" class="nav-link">Profil</a>
+<a href="akademik.html" class="nav-link">Akademik</a>
+<a href="guru.html" class="nav-link">Guru & Staff</a>
+<a href="kesiswaan.html" class="nav-link">Kesiswaan</a>
+<a href="berita.html" class="nav-link">Berita</a>
+<a href="prestasi.html" class="nav-link active">Prestasi</a>
+<a href="galeri.html" class="nav-link">Galeri</a>
+<a href="ppdb.html" class="nav-link">PPDB</a>
+<a href="kontak.html" class="nav-link">Kontak</a>
+
+<a href="pendaftaran.html" class="btn btn-yellow">
+Daftar Sekarang
+</a>
+
+</nav>
+
+<button class="mobile-menu" id="mobileMenu">
+<i class="fas fa-bars"></i>
+</button>
+
+</div>
+
+</header>
+
+
+<section class="page-hero">
+
+<div class="container page-hero-content">
+
+<span class="section-badge">
+<i class="fas fa-trophy"></i>
+Prestasi Sekolah
+</span>
+
+<h1>
+Prestasi &
+<span>Pencapaian</span>
+</h1>
+
+<p>
+Berbagai pencapaian siswa dan sekolah
+dalam bidang akademik maupun non-akademik.
+</p>
+
+<div class="breadcrumb">
+
+<a href="index.html">Home</a>
+<i class="fas fa-chevron-right"></i>
+<span>Prestasi</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section achievement-section">
+
+<div class="container">
+
+<div class="achievement-intro">
+
+<span class="section-badge">
+Achievement
+</span>
+
+<h2>
+Bangga Dengan
+<span>Prestasi Kami</span>
+</h2>
+
+<p>
+Prestasi menjadi bukti semangat, kerja keras,
+dan dedikasi seluruh warga sekolah.
+</p>
+
+</div>
+
+
+<div class="achievement-grid">
+
+
+<div class="achievement-card">
+
+<div class="achievement-image">
+
+<img src="https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=900&q=80" alt="Prestasi akademik">
+
+</div>
+
+<div class="achievement-content">
+
+<span class="achievement-badge">
+AKADEMIK
+</span>
+
+<h3>
+Juara 1 Olimpiade Matematika Tingkat Provinsi
+</h3>
+
+<p>
+Siswa berhasil meraih juara pertama
+dalam kompetisi matematika tingkat provinsi.
+</p>
+
+<div class="achievement-meta">
+<i class="fas fa-medal"></i>
+Tahun 2026
+</div>
+
+</div>
+
+</div>
+
+
+<div class="achievement-card">
+
+<div class="achievement-image">
+
+<img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=900&q=80" alt="Prestasi olahraga">
+
+</div>
+
+<div class="achievement-content">
+
+<span class="achievement-badge">
+OLAHRAGA
+</span>
+
+<h3>
+Juara 1 Turnamen Basket Pelajar
+</h3>
+
+<p>
+Tim basket sekolah berhasil menjadi
+juara dalam kompetisi antar sekolah.
+</p>
+
+<div class="achievement-meta">
+<i class="fas fa-medal"></i>
+Tahun 2026
+</div>
+
+</div>
+
+</div>
+
+
+<div class="achievement-card">
+
+<div class="achievement-image">
+
+<img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=80" alt="Seni">
+
+</div>
+
+<div class="achievement-content">
+
+<span class="achievement-badge">
+SENI
+</span>
+
+<h3>
+Juara Festival Seni Pelajar
+</h3>
+
+<p>
+Tim seni sekolah meraih penghargaan
+dalam festival seni tingkat kota.
+</p>
+
+<div class="achievement-meta">
+<i class="fas fa-medal"></i>
+Tahun 2026
+</div>
+
+</div>
+
+</div>
+
+
+<div class="achievement-card">
+
+<div class="achievement-image">
+
+<img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80" alt="Debat">
+
+</div>
+
+<div class="achievement-content">
+
+<span class="achievement-badge">
+BAHASA
+</span>
+
+<h3>
+Juara 2 Lomba Debat Bahasa Inggris
+</h3>
+
+<p>
+Siswa menunjukkan kemampuan komunikasi
+dan argumentasi yang sangat baik.
+</p>
+
+<div class="achievement-meta">
+<i class="fas fa-medal"></i>
+Tahun 2026
+</div>
+
+</div>
+
+</div>
+
+
+<div class="achievement-card">
+
+<div class="achievement-image">
+
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80" alt="Teknologi">
+
+</div>
+
+<div class="achievement-content">
+
+<span class="achievement-badge">
+TEKNOLOGI
+</span>
+
+<h3>
+Juara Kompetisi Inovasi Digital
+</h3>
+
+<p>
+Siswa berhasil menciptakan inovasi
+digital yang bermanfaat bagi masyarakat.
+</p>
+
+<div class="achievement-meta">
+<i class="fas fa-medal"></i>
+Tahun 2026
+</div>
+
+</div>
+
+</div>
+
+
+<div class="achievement-card">
+
+<div class="achievement-image">
+
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="Pramuka">
+
+</div>
+
+<div class="achievement-content">
+
+<span class="achievement-badge">
+ORGANISASI
+</span>
+
+<h3>
+Juara Lomba Pramuka Tingkat Kota
+</h3>
+
+<p>
+Tim pramuka berhasil menunjukkan
+kekompakan dan keterampilan terbaik.
+</p>
+
+<div class="achievement-meta">
+<i class="fas fa-medal"></i>
+Tahun 2026
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section achievement-stats">
+
+<div class="container">
+
+<div class="achievement-stat-grid">
+
+<div class="achievement-stat">
+<i class="fas fa-trophy"></i>
+<strong>120+</strong>
+<span>Total Prestasi</span>
+</div>
+
+<div class="achievement-stat">
+<i class="fas fa-medal"></i>
+<strong>75+</strong>
+<span>Prestasi Akademik</span>
+</div>
+
+<div class="achievement-stat">
+<i class="fas fa-running"></i>
+<strong>45+</strong>
+<span>Prestasi Non-Akademik</span>
+</div>
+
+<div class="achievement-stat">
+<i class="fas fa-star"></i>
+<strong>25+</strong>
+<span>Prestasi Tingkat Nasional</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

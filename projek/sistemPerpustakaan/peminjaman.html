@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peminjaman - Perpustakaan Digital</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Bar & Navbar -->
+    <div class="top-bar">...</div>
+    <nav class="navbar" id="navbar">...</nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>📤 Peminjaman Buku</h1>
+            <p>Kelola peminjaman buku Anda dengan mudah dan cepat</p>
+        </div>
+    </section>
+
+    <!-- Peminjaman Content -->
+    <section style="padding: 60px 0;">
+        <div class="container">
+            <div style="max-width: 900px; margin: 0 auto;">
+                <!-- Alert -->
+                <div id="borrowAlert" style="display: none; padding: 16px; border-radius: var(--border-radius-sm); margin-bottom: 24px; background: #d4edda; color: #155724; border-left: 4px solid #28a745;"></div>
+                
+                <!-- Form Peminjaman -->
+                <div style="background: var(--white); padding: 32px; border-radius: var(--border-radius); box-shadow: var(--shadow); margin-bottom: 40px;">
+                    <h3 style="color: var(--primary); font-size: 20px; margin-bottom: 20px;">📋 Form Peminjaman</h3>
+                    <form id="borrowForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                            <div>
+                                <label style="display: block; margin-bottom: 6px; font-weight: 500; color: var(--primary);">Nama Peminjam</label>
+                                <input type="text" id="borrowName" placeholder="Nama lengkap" style="width: 100%; padding: 12px 16px; border: 2px solid var(--light-gray); border-radius: var(--border-radius-sm); font-size: 15px; transition: var(--transition);">
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 6px; font-weight: 500; color: var(--primary);">Email</label>
+                                <input type="email" id="borrowEmail" placeholder="email@example.com" style="width: 100%; padding: 12px 16px; border: 2px solid var(--light-gray); border-radius: var(--border-radius-sm); font-size: 15px; transition: var(--transition);">
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 6px; font-weight: 500; color: var(--primary);">Judul Buku</label>
+                                <input type="text" id="borrowBook" placeholder="Judul buku yang dipinjam" style="width: 100%; padding: 12px 16px; border: 2px solid var(--light-gray); border-radius: var(--border-radius-sm); font-size: 15px; transition: var(--transition);">
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 6px; font-weight: 500; color: var(--primary);">Tanggal Pinjam</label>
+                                <input type="date" id="borrowDate" style="width: 100%; padding: 12px 16px; border: 2px solid var(--light-gray); border-radius: var(--border-radius-sm); font-size: 15px; transition: var(--transition);">
+                            </div>
+                        </div>
+                        <div style="margin-top: 16px;">
+                            <label style="display: block; margin-bottom: 6px; font-weight: 500; color: var(--primary);">Lama Peminjaman (hari)</label>
+                            <select id="borrowDuration" style="width: 100%; padding: 12px 16px; border: 2px solid var(--light-gray); border-radius: var(--border-radius-sm); font-size: 15px; transition: var(--transition); background: var(--white);">
+                                <option value="3">3 Hari</option>
+                                <option value="5">5 Hari</option>
+                                <option value="7" selected>7 Hari</option>
+                                <option value="14">14 Hari</option>
+                                <option value="30">30 Hari</option>
+                            </select>
+                        </div>
+                        <button type="submit" style="margin-top: 20px; width: 100%; padding: 16px; background: var(--secondary); color: var(--white); border: none; border-radius: var(--border-radius-sm); font-size: 16px; font-weight: 600; cursor: pointer; transition: var(--transition);">
+                            <i class="fas fa-book"></i> Ajukan Peminjaman
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Riwayat Peminjaman -->
+                <div>
+                    <h3 style="color: var(--primary); font-size: 20px; margin-bottom: 16px;">📜 Riwayat Peminjaman</h3>
+                    <div style="background: var(--white); border-radius: var(--border-radius); box-shadow: var(--shadow); overflow: hidden;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="background: var(--light-bg);">
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: var(--primary);">No</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: var(--primary);">Peminjam</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: var(--primary);">Buku</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: var(--primary);">Tanggal</th>
+                                    <th style="padding: 12px 16px; text-align: left; font-weight: 600; color: var(--primary);">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="borrowHistory">
+                                <!-- Data dari JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">...</footer>
+    <button id="scrollToTop" class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Data riwayat peminjaman
+        let borrowHistory = [
+            { id: 1, name: 'Andi Wijaya', book: 'Pemrograman Web', date: '2026-08-20', status: 'Selesai' },
+            { id: 2, name: 'Siti Rahma', book: 'Data Science', date: '2026-08-25', status: 'Dipinjam' },
+            { id: 3, name: 'Budi Santoso', book: 'UI/UX Design', date: '2026-08-28', status: 'Dipinjam' },
+        ];
+
+        function renderBorrowHistory() {
+            const tbody = document.getElementById('borrowHistory');
+            if (!tbody) return;
+            
+            tbody.innerHTML = borrowHistory.map((item, index) => `
+                <tr style="border-bottom: 1px solid var(--light-gray);">
+                    <td style="padding: 12px 16px;">${index + 1}</td>
+                    <td style="padding: 12px 16px;">${item.name}</td>
+                    <td style="padding: 12px 16px;">${item.book}</td>
+                    <td style="padding: 12px 16px;">${item.date}</td>
+                    <td style="padding: 12px 16px;">
+                        <span style="padding: 4px 12px; border-radius: 50px; font-size: 12px; font-weight: 600; 
+                            ${item.status === 'Selesai' ? 'background: #d4edda; color: #155724;' : 'background: #f8d7da; color: #721c24;'}">
+                            ${item.status}
+                        </span>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', renderBorrowHistory);
+
+        document.getElementById('borrowForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('borrowName').value;
+            const email = document.getElementById('borrowEmail').value;
+            const book = document.getElementById('borrowBook').value;
+            const date = document.getElementById('borrowDate').value;
+            const duration = document.getElementById('borrowDuration').value;
+            const alert = document.getElementById('borrowAlert');
+            
+            if (!name || !email || !book || !date) {
+                alert.style.display = 'block';
+                alert.style.background = '#f8d7da';
+                alert.style.color = '#721c24';
+                alert.style.borderLeftColor = '#dc3545';
+                alert.textContent = '❌ Semua field harus diisi!';
+                setTimeout(() => { alert.style.display = 'none'; }, 3000);
+                return;
+            }
+            
+            // Tambah ke riwayat
+            borrowHistory.push({
+                id: borrowHistory.length + 1,
+                name: name,
+                book: book,
+                date: date,
+                status: 'Dipinjam'
+            });
+            
+            renderBorrowHistory();
+            
+            alert.style.display = 'block';
+            alert.style.background = '#d4edda';
+            alert.style.color = '#155724';
+            alert.style.borderLeftColor = '#28a745';
+            alert.textContent = `✅ Peminjaman "${book}" berhasil! Lama pinjam: ${duration} hari.`;
+            
+            this.reset();
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

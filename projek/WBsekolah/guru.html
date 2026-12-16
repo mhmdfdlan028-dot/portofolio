@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Guru & Staff - SMA Negeri 1 Nusantara</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="css/style.css">
+
+
+    <style>
+
+        /* =========================================
+           GURU & STAFF
+        ========================================= */
+
+        .teachers-section {
+            background: #ffffff;
+        }
+
+
+        /* =========================================
+           INTRO
+        ========================================= */
+
+        .teachers-intro {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .teachers-intro h2 {
+            font-family: "Poppins", sans-serif;
+            color: #1E293B;
+            font-size: clamp(30px, 4vw, 44px);
+            line-height: 1.2;
+            margin: 18px 0;
+        }
+
+        .teachers-intro h2 span {
+            color: #1976D2;
+        }
+
+        .teachers-intro p {
+            color: #64748B;
+            line-height: 1.8;
+        }
+
+
+        /* =========================================
+           SEARCH
+        ========================================= */
+
+        .teacher-tools {
+            margin: 45px auto 35px;
+            max-width: 650px;
+        }
+
+        .teacher-search {
+            position: relative;
+        }
+
+        .teacher-search i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #1976D2;
+        }
+
+        .teacher-search input {
+            width: 100%;
+            height: 58px;
+            border: 1px solid #E2E8F0;
+            border-radius: 15px;
+            padding: 0 20px 0 52px;
+            outline: none;
+            font-family: "Inter", sans-serif;
+            font-size: 14px;
+            color: #1E293B;
+            background: #ffffff;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.05);
+            transition: 0.3s ease;
+        }
+
+        .teacher-search input:focus {
+            border-color: #1976D2;
+            box-shadow: 0 10px 30px rgba(25, 118, 210, 0.10);
+        }
+
+
+        /* =========================================
+           FILTER
+        ========================================= */
+
+        .teacher-filter {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 45px;
+        }
+
+        .filter-btn {
+            border: 1px solid #E2E8F0;
+            background: #ffffff;
+            color: #64748B;
+            padding: 10px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: "Inter", sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #0D47A1;
+            color: #ffffff;
+            border-color: #0D47A1;
+        }
+
+
+        /* =========================================
+           TEACHER GRID
+        ========================================= */
+
+        .teacher-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+
+        /* =========================================
+           TEACHER CARD
+        ========================================= */
+
+        .teacher-card {
+            background: #ffffff;
+            border: 1px solid #E2E8F0;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-8px);
+            border-color: #90CAF9;
+            box-shadow: 0 20px 40px rgba(13, 71, 161, 0.13);
+        }
+
+
+        /* =========================================
+           PHOTO
+        ========================================= */
+
+        .teacher-photo {
+            position: relative;
+            height: 290px;
+            overflow: hidden;
+            background: #E3F2FD;
+        }
+
+        .teacher-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .teacher-card:hover .teacher-photo img {
+            transform: scale(1.05);
+        }
+
+
+        /* =========================================
+           PHOTO BADGE
+        ========================================= */
+
+        .teacher-status {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            background: #ffffff;
+            color: #0D47A1;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+
+        /* =========================================
+           TEACHER INFO
+        ========================================= */
+
+        .teacher-info {
+            padding: 22px;
+        }
+
+        .teacher-info h3 {
+            font-family: "Poppins", sans-serif;
+            color: #1E293B;
+            font-size: 17px;
+            margin: 0 0 5px;
+        }
+
+        .teacher-position {
+            color: #1976D2;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
+        .teacher-subject {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        .teacher-subject i {
+            color: #1976D2;
+        }
+
+
+        /* =========================================
+           STATS
+        ========================================= */
+
+        .teacher-stats {
+            background: #F8FAFC;
+            padding: 65px 0;
+        }
+
+        .teacher-stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .teacher-stat {
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid #E2E8F0;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .teacher-stat i {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            border-radius: 14px;
+            background: #E3F2FD;
+            color: #1976D2;
+            font-size: 20px;
+        }
+
+        .teacher-stat strong {
+            display: block;
+            font-family: "Poppins", sans-serif;
+            color: #0D47A1;
+            font-size: 28px;
+        }
+
+        .teacher-stat span {
+            color: #64748B;
+            font-size: 13px;
+        }
+
+
+        /* =========================================
+           STAFF
+        ========================================= */
+
+        .staff-section {
+            background: #F8FAFC;
+        }
+
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 50px;
+        }
+
+        .staff-card {
+            background: #ffffff;
+            border: 1px solid #E2E8F0;
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            transition: 0.3s ease;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-5px);
+            border-color: #90CAF9;
+            box-shadow: 0 15px 35px rgba(13, 71, 161, 0.10);
+        }
+
+        .staff-icon {
+            flex: 0 0 58px;
+            width: 58px;
+            height: 58px;
+            border-radius: 15px;
+            background: #E3F2FD;
+            color: #1976D2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .staff-info h3 {
+            font-family: "Poppins", sans-serif;
+            color: #1E293B;
+            font-size: 16px;
+            margin: 0 0 5px;
+        }
+
+        .staff-info p {
+            color: #64748B;
+            font-size: 13px;
+            margin: 0;
+        }
+
+
+        /* =========================================
+           EMPTY SEARCH
+        ========================================= */
+
+        .no-teacher {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            color: #64748B;
+        }
+
+        .no-teacher i {
+            font-size: 45px;
+            color: #90CAF9;
+            margin-bottom: 15px;
+        }
+
+        .no-teacher h3 {
+            color: #1E293B;
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1100px) {
+
+            .teacher-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .teacher-stat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 850px) {
+
+            .teacher-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .staff-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .teacher-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .teacher-stat-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .teacher-photo {
+                height: 340px;
+            }
+
+            .teacher-info {
+                padding: 20px;
+            }
+
+        }
+
+
+        @media (max-width: 430px) {
+
+            .teacher-stat-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .teacher-photo {
+                height: 300px;
+            }
+
+            .filter-btn {
+                font-size: 12px;
+                padding: 9px 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar" id="navbar">
+
+        <div class="container nav-container">
+
+
+            <a href="index.html" class="logo">
+
+                <div class="logo-icon">
+                    <i class="fas fa-school"></i>
+                </div>
+
+                <div class="logo-text">
+
+                    <span class="logo-title">
+                        SMA NEGERI 1
+                    </span>
+
+                    <span class="logo-subtitle">
+                        NUSANTARA
+                    </span>
+
+                </div>
+
+            </a>
+
+
+            <nav class="nav-menu" id="navMenu">
+
+                <a href="index.html" class="nav-link">
+                    Home
+                </a>
+
+                <a href="profil.html" class="nav-link">
+                    Profil
+                </a>
+
+                <a href="akademik.html" class="nav-link">
+                    Akademik
+                </a>
+
+                <a href="guru.html" class="nav-link active">
+                    Guru & Staff
+                </a>
+
+                <a href="kesiswaan.html" class="nav-link">
+                    Kesiswaan
+                </a>
+
+                <a href="berita.html" class="nav-link">
+                    Berita
+                </a>
+
+                <a href="prestasi.html" class="nav-link">
+                    Prestasi
+                </a>
+
+                <a href="galeri.html" class="nav-link">
+                    Galeri
+                </a>
+
+                <a href="ppdb.html" class="nav-link">
+                    PPDB
+                </a>
+
+                <a href="kontak.html" class="nav-link">
+                    Kontak
+                </a>
+
+                <a href="pendaftaran.html" class="btn btn-yellow nav-btn">
+                    Daftar Sekarang
+                </a>
+
+            </nav>
+
+
+            <button
+                class="mobile-menu"
+                id="mobileMenu"
+                aria-label="Buka menu">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <section class="page-hero">
+
+        <div class="page-hero-overlay"></div>
+
+        <div class="container page-hero-content">
+
+            <span class="section-badge">
+
+                <i class="fas fa-chalkboard-user"></i>
+
+                Tenaga Pendidik
+
+            </span>
+
+
+            <h1>
+
+                Guru &
+                <span>Staff</span>
+
+            </h1>
+
+
+            <p>
+
+                Kenali para pendidik dan tenaga kependidikan
+                yang berperan dalam memberikan pendidikan
+                terbaik bagi siswa SMA Negeri 1 Nusantara.
+
+            </p>
+
+
+            <div class="breadcrumb">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <i class="fas fa-chevron-right"></i>
+
+                <span>
+                    Guru & Staff
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         GURU
+    ========================================== -->
+
+    <section class="section teachers-section">
+
+        <div class="container">
+
+
+            <div class="teachers-intro">
+
+                <span class="section-badge">
+                    Tenaga Pendidik
+                </span>
+
+                <h2>
+                    Guru Profesional,
+                    <span>Pendidikan Berkualitas</span>
+                </h2>
+
+                <p>
+
+                    Didukung oleh tenaga pendidik yang kompeten,
+                    berpengalaman, dan berdedikasi dalam membantu
+                    siswa mencapai potensi terbaiknya.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- SEARCH -->
+
+            <div class="teacher-tools">
+
+                <div class="teacher-search">
+
+                    <i class="fas fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="teacherSearch"
+                        placeholder="Cari nama guru atau mata pelajaran..."
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- FILTER -->
+
+            <div class="teacher-filter">
+
+                <button
+                    class="filter-btn active"
+                    data-filter="all">
+
+                    Semua
+
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="ipa">
+
+                    IPA
+
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="ips">
+
+                    IPS
+
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="bahasa">
+
+                    Bahasa
+
+                </button>
+
+                <button
+                    class="filter-btn"
+                    data-filter="lainnya">
+
+                    Lainnya
+
+                </button>
+
+            </div>
+
+
+
+            <!-- TEACHER GRID -->
+
+            <div class="teacher-grid" id="teacherGrid">
+
+
+                <!-- GURU 1 -->
+
+                <div class="teacher-card" data-category="ipa">
+
+                    <div class="teacher-photo">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
+                            alt="Guru"
+                        >
+
+                        <span class="teacher-status">
+                            Guru Tetap
+                        </span>
+
+                    </div>
+
+
+                    <div class="teacher-info">
+
+                        <h3>
+                            Dr. Budi Santoso, S.Pd., M.Pd.
+                        </h3>
+
+                        <div class="teacher-position">
+                            Guru Matematika
+                        </div>
+
+                        <div class="teacher-subject">
+
+                            <i class="fas fa-book"></i>
+
+                            <span>
+                                Matematika
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- GURU 2 -->
+
+                <div class="teacher-card" data-category="bahasa">
+
+                    <div class="teacher-photo">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80"
+                            alt="Guru"
+                        >
+
+                        <span class="teacher-status">
+                            Guru Tetap
+                        </span>
+
+                    </div>
+
+
+                    <div class="teacher-info">
+
+                        <h3>
+                            Siti Rahma, S.Pd.
+                        </h3>
+
+                        <div class="teacher-position">
+                            Guru Bahasa Indonesia
+                        </div>
+
+                        <div class="teacher-subject">
+
+                            <i class="fas fa-book"></i>
+
+                            <span>
+                                Bahasa Indonesia
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- GURU 3 -->
+
+                <div class="teacher-card" data-category="ipa">
+
+                    <div class="teacher-photo">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=800&q=80"
+                            alt="Guru"
+                        >
+
+                        <span class="teacher-status">
+                            Guru Tetap
+                        </span>
+
+                    </div>
+
+
+                    <div class="teacher-info">
+
+                        <h3>
+                            Ahmad Fauzan, S.Pd.
+                        </h3>
+
+                        <div class="teacher-position">
+                            Guru Fisika
+                        </div>
+
+                        <div class="teacher-subject">
+
+                            <i class="fas fa-book"></i>
+
+                            <span>
+                                Fisika
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- GURU 4 -->
+
+                <div class="teacher-card" data-category="bahasa">
+
+                    <div class="teacher-photo">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+                            alt="Guru"
+                        >
+
+                        <span class="teacher-status">
+                            Guru Tetap
+                        </span>
+
+                    </div>
+
+
+                    <div class="teacher-info">
+
+                        <h3>
+                            Dewi Lestari, S.Pd.
+                        </h3>
+
+                        <div class="teacher-position">
+                            Guru Bahasa Inggris
+                        </div>
+
+                        <div class="teacher-subject">
+
+                            <i class="fas fa-language"></i>
+
+                            <span>
+                                Bahasa Inggris
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- GURU 5 -->
+
+                <div class="teacher-card" data-category="ipa">
+
+                    <div class="teacher-photo">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=80"
+                            alt="Guru"
+                        >
+
+                        <span class="teacher-status">
+                            Guru Tetap
+                        </span>
+
+                    </div>
+
+
+                    <div class="teacher-info">
+
+                        <h3>
+                            Rina Wulandari, S.Pd.
+                        </h3>
+
+                        <div class="teacher-position">
+                            Guru Kimia
+                        </div>
+
+                        <div class="teacher-subject">
+
+                            <i class="fas fa-flask"></i>
+
+                            <span>
+                                Kimia
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- GURU 6 -->
+
+                <div class="teacher-card" data-category="ips">
+
+                    <div class="teacher-photo">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?auto=format&fit=crop&w=800&q=80"
+                            alt="Guru"
+                        >
+
+                        <span class="teacher-status">
+                            Guru Tetap
+                        </span>
+
+                    </div>
+
+
+                    <div class="teacher-info">
+
+                        <h3>
+                            Andi Pratama, S.Pd.
+                        </h3>
+
+                        <div class="teacher-position">
+                            Guru Ekonomi
+                        </div>
+
+                        <div class="teacher-subject">
+
+                            <i class="fas fa-chart-line"></i>
+
+                            <span>
+                                Ekonomi
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- GURU 7 -->
+
+                <div class="teacher-card" data-category="ips">
+
+                    <div class="teacher-photo">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=800&q=80"
+                            alt="Guru"
+                        >
+
+                        <span class="teacher-status">
+                            Guru Tetap
+                        </span>
+
+                    </div>
+
+
+                    <div class="teacher-info">
+
+                        <h3>
+                            Nur Aisyah, S.Pd.
+                        </h3>
+
+                        <div class="teacher-position">
+                            Guru Sejarah
+                        </div>
+
+                        <div class="teacher-subject">
+
+                            <i class="fas fa-landmark"></i>
+
+                            <span>
+                                Sejarah
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- GURU 8 -->
+
+                <div class="teacher-card" data-category="lainnya">
+
+                    <div class="teacher-photo">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80"
+                            alt="Guru"
+                        >
+
+                        <span class="teacher-status">
+                            Guru Tetap
+                        </span>
+
+                    </div>
+
+
+                    <div class="teacher-info">
+
+                        <h3>
+                            Fajar Hidayat, S.Pd.
+                        </h3>
+
+                        <div class="teacher-position">
+                            Guru PJOK
+                        </div>
+
+                        <div class="teacher-subject">
+
+                            <i class="fas fa-person-running"></i>
+
+                            <span>
+                                Pendidikan Jasmani
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="no-teacher" id="noTeacher">
+
+                <i class="fas fa-user-slash"></i>
+
+                <h3>
+                    Guru tidak ditemukan
+                </h3>
+
+                <p>
+                    Coba gunakan nama atau mata pelajaran lain.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         STATISTIK
+    ========================================== -->
+
+    <section class="teacher-stats">
+
+        <div class="container">
+
+            <div class="teacher-stat-grid">
+
+
+                <div class="teacher-stat">
+
+                    <i class="fas fa-chalkboard-user"></i>
+
+                    <strong>
+                        45+
+                    </strong>
+
+                    <span>
+                        Guru
+                    </span>
+
+                </div>
+
+
+                <div class="teacher-stat">
+
+                    <i class="fas fa-user-tie"></i>
+
+                    <strong>
+                        15+
+                    </strong>
+
+                    <span>
+                        Staff
+                    </span>
+
+                </div>
+
+
+                <div class="teacher-stat">
+
+                    <i class="fas fa-graduation-cap"></i>
+
+                    <strong>
+                        90%
+                    </strong>
+
+                    <span>
+                        Guru Bersertifikasi
+                    </span>
+
+                </div>
+
+
+                <div class="teacher-stat">
+
+                    <i class="fas fa-award"></i>
+
+                    <strong>
+                        20+
+                    </strong>
+
+                    <span>
+                        Tahun Pengalaman
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         STAFF
+    ========================================== -->
+
+    <section class="section staff-section">
+
+        <div class="container">
+
+
+            <div class="section-heading center">
+
+                <span class="section-badge">
+                    Tenaga Kependidikan
+                </span>
+
+                <h2>
+                    Staff
+                    <span>Sekolah</span>
+                </h2>
+
+                <p>
+                    Tenaga kependidikan yang membantu memastikan
+                    kegiatan sekolah berjalan dengan baik.
+                </p>
+
+            </div>
+
+
+
+            <div class="staff-grid">
+
+
+                <div class="staff-card">
+
+                    <div class="staff-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+
+                    <div class="staff-info">
+
+                        <h3>
+                            Kepala Tata Usaha
+                        </h3>
+
+                        <p>
+                            Administrasi Sekolah
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="staff-card">
+
+                    <div class="staff-icon">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+
+                    <div class="staff-info">
+
+                        <h3>
+                            Staff Administrasi
+                        </h3>
+
+                        <p>
+                            Administrasi & Surat Menyurat
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="staff-card">
+
+                    <div class="staff-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+
+                    <div class="staff-info">
+
+                        <h3>
+                            Staff Perpustakaan
+                        </h3>
+
+                        <p>
+                            Pengelolaan Perpustakaan
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="staff-card">
+
+                    <div class="staff-icon">
+                        <i class="fas fa-computer"></i>
+                    </div>
+
+                    <div class="staff-info">
+
+                        <h3>
+                            Teknisi IT
+                        </h3>
+
+                        <p>
+                            Teknologi & Infrastruktur
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="staff-card">
+
+                    <div class="staff-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+
+                    <div class="staff-info">
+
+                        <h3>
+                            Petugas Keamanan
+                        </h3>
+
+                        <p>
+                            Keamanan Sekolah
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="staff-card">
+
+                    <div class="staff-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+
+                    <div class="staff-info">
+
+                        <h3>
+                            Petugas Kebersihan
+                        </h3>
+
+                        <p>
+                            Kebersihan & Lingkungan
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         CTA
+    ========================================== -->
+
+    <section class="cta-section">
+
+        <div class="container">
+
+            <div class="cta-content">
+
+                <div class="cta-text">
+
+                    <span class="section-badge light">
+                        SMA Negeri 1 Nusantara
+                    </span>
+
+                    <h2>
+                        Bergabung Bersama
+                        <span>Keluarga Kami</span>
+                    </h2>
+
+                    <p>
+                        Temukan informasi penerimaan peserta didik
+                        baru dan jadilah bagian dari SMA Negeri 1
+                        Nusantara.
+                    </p>
+
+                </div>
+
+
+                <div class="cta-button">
+
+                    <a
+                        href="ppdb.html"
+                        class="btn btn-yellow">
+
+                        Daftar PPDB
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+
+                <div class="footer-about">
+
+                    <a href="index.html" class="logo footer-logo">
+
+                        <div class="logo-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+
+                        <div class="logo-text">
+
+                            <span class="logo-title">
+                                SMA NEGERI 1
+                            </span>
+
+                            <span class="logo-subtitle">
+                                NUSANTARA
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <p>
+                        Mencetak generasi unggul, berkarakter,
+                        kreatif, dan siap menghadapi masa depan.
+                    </p>
+
+
+                    <div class="social-links">
+
+                        <a href="#">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <a href="#">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+
+                        <a href="#">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="footer-column">
+
+                    <h4>
+                        Menu
+                    </h4>
+
+                    <a href="index.html">
+                        Home
+                    </a>
+
+                    <a href="profil.html">
+                        Profil
+                    </a>
+
+                    <a href="akademik.html">
+                        Akademik
+                    </a>
+
+                    <a href="guru.html">
+                        Guru & Staff
+                    </a>
+
+                    <a href="kesiswaan.html">
+                        Kesiswaan
+                    </a>
+
+                </div>
+
+
+
+                <div class="footer-column">
+
+                    <h4>
+                        Informasi
+                    </h4>
+
+                    <a href="berita.html">
+                        Berita
+                    </a>
+
+                    <a href="prestasi.html">
+                        Prestasi
+                    </a>
+
+                    <a href="galeri.html">
+                        Galeri
+                    </a>
+
+                    <a href="ppdb.html">
+                        PPDB
+                    </a>
+
+                    <a href="kontak.html">
+                        Kontak
+                    </a>
+
+                </div>
+
+
+
+                <div class="footer-column footer-contact">
+
+                    <h4>
+                        Kontak
+                    </h4>
+
+                    <p>
+                        <i class="fas fa-location-dot"></i>
+                        Jl. Pendidikan No. 123, Jakarta
+                    </p>
+
+                    <p>
+                        <i class="fas fa-phone"></i>
+                        (021) 1234567
+                    </p>
+
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        info@sman1nusantara.sch.id
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2027 SMA Negeri 1 Nusantara.
+                    All Rights Reserved.
+                </p>
+
+                <p>
+                    Dibuat dengan ❤️ untuk pendidikan Indonesia.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================================
+         SEARCH & FILTER JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+        const searchInput =
+            document.getElementById("teacherSearch");
+
+        const teacherCards =
+            document.querySelectorAll(".teacher-card");
+
+        const filterButtons =
+            document.querySelectorAll(".filter-btn");
+
+        const noTeacher =
+            document.getElementById("noTeacher");
+
+
+        let currentFilter = "all";
+
+
+        function filterTeachers() {
+
+            const searchValue =
+                searchInput.value.toLowerCase().trim();
+
+            let visibleCount = 0;
+
+
+            teacherCards.forEach(card => {
+
+                const name =
+                    card.querySelector("h3")
+                        .textContent
+                        .toLowerCase();
+
+                const subject =
+                    card.querySelector(".teacher-subject")
+                        .textContent
+                        .toLowerCase();
+
+                const category =
+                    card.dataset.category;
+
+
+                const matchSearch =
+                    name.includes(searchValue) ||
+                    subject.includes(searchValue);
+
+
+                const matchFilter =
+                    currentFilter === "all" ||
+                    category === currentFilter;
+
+
+                if (matchSearch && matchFilter) {
+
+                    card.style.display = "";
+
+                    visibleCount++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+
+            if (visibleCount === 0) {
+
+                noTeacher.style.display = "block";
+
+            } else {
+
+                noTeacher.style.display = "none";
+
+            }
+
+        }
+
+
+        /* SEARCH */
+
+        searchInput.addEventListener(
+            "input",
+            filterTeachers
+        );
+
+
+        /* FILTER */
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove("active");
+                    });
+
+
+                    this.classList.add("active");
+
+
+                    currentFilter =
+                        this.dataset.filter;
+
+
+                    filterTeachers();
+
+                }
+            );
+
+        });
+
+    </script>
+
+
+    <!-- JS utama -->
+    <script src="js/script.js"></script>
+
+
+</body>
+
+</html>

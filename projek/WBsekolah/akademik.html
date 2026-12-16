@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Akademik - SMA Negeri 1 Nusantara</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS utama -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- CSS khusus akademik -->
+    <style>
+
+        /* =========================================
+           AKADEMIK PAGE
+        ========================================= */
+
+        .academic-intro {
+            background: #ffffff;
+        }
+
+        .academic-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            margin-top: 50px;
+        }
+
+        .academic-card {
+            position: relative;
+            background: #ffffff;
+            border: 1px solid #E2E8F0;
+            border-radius: 20px;
+            padding: 30px 24px;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .academic-card::before {
+            content: "";
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: #E3F2FD;
+            right: -55px;
+            top: -55px;
+            transition: 0.3s ease;
+        }
+
+        .academic-card:hover {
+            transform: translateY(-8px);
+            border-color: #90CAF9;
+            box-shadow: 0 18px 40px rgba(13, 71, 161, 0.12);
+        }
+
+        .academic-card:hover::before {
+            transform: scale(1.5);
+        }
+
+        .academic-icon {
+            position: relative;
+            z-index: 1;
+            width: 62px;
+            height: 62px;
+            border-radius: 17px;
+            background: #E3F2FD;
+            color: #1976D2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 22px;
+        }
+
+        .academic-card h3 {
+            position: relative;
+            z-index: 1;
+            font-family: "Poppins", sans-serif;
+            font-size: 18px;
+            color: #1E293B;
+            margin-bottom: 10px;
+        }
+
+        .academic-card p {
+            position: relative;
+            z-index: 1;
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+
+        /* =========================================
+           KURIKULUM
+        ========================================= */
+
+        .curriculum-section {
+            background: #F8FAFC;
+        }
+
+        .curriculum-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .curriculum-image {
+            position: relative;
+        }
+
+        .curriculum-image img {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            border-radius: 24px;
+            display: block;
+            box-shadow: 0 20px 50px rgba(13, 71, 161, 0.12);
+        }
+
+        .curriculum-badge {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+        }
+
+        .curriculum-badge i {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #E3F2FD;
+            color: #1976D2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .curriculum-badge strong {
+            display: block;
+            color: #0D47A1;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .curriculum-badge span {
+            display: block;
+            color: #64748B;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .curriculum-content h2 {
+            font-family: "Poppins", sans-serif;
+            color: #1E293B;
+            font-size: clamp(30px, 4vw, 44px);
+            line-height: 1.2;
+            margin: 18px 0;
+        }
+
+        .curriculum-content h2 span {
+            color: #1976D2;
+        }
+
+        .curriculum-content > p {
+            color: #64748B;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .curriculum-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .curriculum-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .curriculum-item i {
+            color: #1976D2;
+            margin-top: 4px;
+        }
+
+        .curriculum-item strong {
+            display: block;
+            color: #1E293B;
+            margin-bottom: 3px;
+        }
+
+        .curriculum-item span {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================================
+           JADWAL PELAJARAN
+        ========================================= */
+
+        .schedule-section {
+            background: #ffffff;
+        }
+
+        .schedule-table-wrapper {
+            margin-top: 45px;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow-x: auto;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.06);
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        .schedule-table thead {
+            background: #0D47A1;
+            color: #ffffff;
+        }
+
+        .schedule-table th {
+            padding: 17px 20px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .schedule-table td {
+            padding: 17px 20px;
+            color: #64748B;
+            border-bottom: 1px solid #E2E8F0;
+            font-size: 14px;
+        }
+
+        .schedule-table tbody tr {
+            transition: 0.2s ease;
+        }
+
+        .schedule-table tbody tr:hover {
+            background: #F8FAFC;
+        }
+
+        .schedule-day {
+            font-weight: 700;
+            color: #1976D2 !important;
+        }
+
+        .schedule-class {
+            display: inline-block;
+            background: #E3F2FD;
+            color: #0D47A1;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           KALENDER AKADEMIK
+        ========================================= */
+
+        .calendar-section {
+            background: #F8FAFC;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .calendar-card {
+            background: #ffffff;
+            border: 1px solid #E2E8F0;
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: 0.3s ease;
+        }
+
+        .calendar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(13, 71, 161, 0.10);
+            border-color: #90CAF9;
+        }
+
+        .calendar-date {
+            flex: 0 0 65px;
+            width: 65px;
+            height: 65px;
+            border-radius: 16px;
+            background: #0D47A1;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+        }
+
+        .calendar-date strong {
+            font-size: 19px;
+            line-height: 1;
+        }
+
+        .calendar-date span {
+            font-size: 10px;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        .calendar-content h3 {
+            color: #1E293B;
+            font-family: "Poppins", sans-serif;
+            font-size: 16px;
+            margin: 0 0 5px;
+        }
+
+        .calendar-content p {
+            color: #64748B;
+            font-size: 13px;
+            margin: 0;
+        }
+
+
+        /* =========================================
+           PROGRAM UNGGULAN
+        ========================================= */
+
+        .program-section {
+            background: #ffffff;
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 50px;
+        }
+
+        .program-card {
+            background: linear-gradient(
+                145deg,
+                #0D47A1,
+                #1976D2
+            );
+            border-radius: 22px;
+            padding: 32px;
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .program-card::after {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.12);
+            right: -70px;
+            bottom: -80px;
+        }
+
+        .program-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 40px rgba(13, 71, 161, 0.20);
+        }
+
+        .program-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 22px;
+        }
+
+        .program-card h3 {
+            font-family: "Poppins", sans-serif;
+            font-size: 19px;
+            margin: 0 0 10px;
+        }
+
+        .program-card p {
+            color: rgba(255,255,255,0.80);
+            line-height: 1.7;
+            font-size: 14px;
+            margin: 0;
+        }
+
+
+        /* =========================================
+           RESPONSIVE TABLET
+        ========================================= */
+
+        @media (max-width: 1000px) {
+
+            .academic-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .curriculum-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .program-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE MOBILE
+        ========================================= */
+
+        @media (max-width: 768px) {
+
+            .academic-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .curriculum-wrapper {
+                gap: 40px;
+            }
+
+            .curriculum-image img {
+                height: 330px;
+            }
+
+            .calendar-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .program-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .academic-card {
+                padding: 25px;
+            }
+
+        }
+
+
+        @media (max-width: 480px) {
+
+            .curriculum-image img {
+                height: 280px;
+                border-radius: 18px;
+            }
+
+            .curriculum-badge {
+                left: 12px;
+                bottom: 12px;
+                padding: 12px 14px;
+            }
+
+            .calendar-card {
+                padding: 18px;
+            }
+
+            .calendar-date {
+                flex: 0 0 55px;
+                width: 55px;
+                height: 55px;
+            }
+
+            .program-card {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar" id="navbar">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+
+                <div class="logo-icon">
+                    <i class="fas fa-school"></i>
+                </div>
+
+                <div class="logo-text">
+                    <span class="logo-title">SMA NEGERI 1</span>
+                    <span class="logo-subtitle">NUSANTARA</span>
+                </div>
+
+            </a>
+
+
+            <nav class="nav-menu" id="navMenu">
+
+                <a href="index.html" class="nav-link">
+                    Home
+                </a>
+
+                <a href="profil.html" class="nav-link">
+                    Profil
+                </a>
+
+                <a href="akademik.html" class="nav-link active">
+                    Akademik
+                </a>
+
+                <a href="guru.html" class="nav-link">
+                    Guru & Staff
+                </a>
+
+                <a href="kesiswaan.html" class="nav-link">
+                    Kesiswaan
+                </a>
+
+                <a href="berita.html" class="nav-link">
+                    Berita
+                </a>
+
+                <a href="prestasi.html" class="nav-link">
+                    Prestasi
+                </a>
+
+                <a href="galeri.html" class="nav-link">
+                    Galeri
+                </a>
+
+                <a href="ppdb.html" class="nav-link">
+                    PPDB
+                </a>
+
+                <a href="kontak.html" class="nav-link">
+                    Kontak
+                </a>
+
+                <a href="pendaftaran.html" class="btn btn-yellow nav-btn">
+                    Daftar Sekarang
+                </a>
+
+            </nav>
+
+
+            <button
+                class="mobile-menu"
+                id="mobileMenu"
+                aria-label="Buka menu">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         HERO
+    ========================================== -->
+
+    <section class="page-hero">
+
+        <div class="page-hero-overlay"></div>
+
+        <div class="container page-hero-content">
+
+            <span class="section-badge">
+
+                <i class="fas fa-book-open"></i>
+
+                Pendidikan
+
+            </span>
+
+
+            <h1>
+
+                Program
+                <span>Akademik</span>
+
+            </h1>
+
+
+            <p>
+
+                Informasi mengenai program pendidikan,
+                kurikulum, jadwal pelajaran, dan kalender
+                akademik SMA Negeri 1 Nusantara.
+
+            </p>
+
+
+            <div class="breadcrumb">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <i class="fas fa-chevron-right"></i>
+
+                <span>
+                    Akademik
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         PROGRAM PENDIDIKAN
+    ========================================== -->
+
+    <section class="section academic-intro">
+
+        <div class="container">
+
+            <div class="section-heading center">
+
+                <span class="section-badge">
+                    Program Pendidikan
+                </span>
+
+                <h2>
+                    Belajar dengan
+                    <span>Lebih Bermakna</span>
+                </h2>
+
+                <p>
+                    Kami menyediakan berbagai program pendidikan
+                    untuk membantu siswa mengembangkan kemampuan
+                    akademik, kreativitas, dan karakter.
+                </p>
+
+            </div>
+
+
+            <div class="academic-grid">
+
+                <div class="academic-card">
+
+                    <div class="academic-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+
+                    <h3>
+                        Kurikulum Nasional
+                    </h3>
+
+                    <p>
+                        Pembelajaran mengikuti kurikulum nasional
+                        dengan pendekatan yang aktif dan berpusat
+                        pada peserta didik.
+                    </p>
+
+                </div>
+
+
+                <div class="academic-card">
+
+                    <div class="academic-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+
+                    <h3>
+                        Program Literasi
+                    </h3>
+
+                    <p>
+                        Membiasakan siswa membaca, menulis,
+                        berpikir kritis, dan menyampaikan gagasan.
+                    </p>
+
+                </div>
+
+
+                <div class="academic-card">
+
+                    <div class="academic-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+
+                    <h3>
+                        Digital Learning
+                    </h3>
+
+                    <p>
+                        Memanfaatkan teknologi digital untuk
+                        mendukung proses pembelajaran yang
+                        interaktif dan modern.
+                    </p>
+
+                </div>
+
+
+                <div class="academic-card">
+
+                    <div class="academic-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+
+                    <h3>
+                        Bahasa Inggris
+                    </h3>
+
+                    <p>
+                        Program pengembangan kemampuan bahasa
+                        Inggris melalui kegiatan belajar yang
+                        komunikatif.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         KURIKULUM
+    ========================================== -->
+
+    <section class="section curriculum-section">
+
+        <div class="container">
+
+            <div class="curriculum-wrapper">
+
+
+                <div class="curriculum-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80"
+                        alt="Kegiatan pembelajaran siswa"
+                    >
+
+
+                    <div class="curriculum-badge">
+
+                        <i class="fas fa-graduation-cap"></i>
+
+                        <div>
+
+                            <strong>
+                                Pembelajaran Modern
+                            </strong>
+
+                            <span>
+                                Berorientasi pada siswa
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="curriculum-content">
+
+                    <span class="section-badge">
+                        Kurikulum
+                    </span>
+
+
+                    <h2>
+                        Pendidikan yang
+                        <span>Adaptif</span>
+                    </h2>
+
+
+                    <p>
+                        Proses pembelajaran dirancang untuk
+                        membantu siswa memahami materi sekaligus
+                        mengembangkan kemampuan berpikir kritis,
+                        kreativitas, komunikasi, dan kolaborasi.
+                    </p>
+
+
+                    <div class="curriculum-list">
+
+                        <div class="curriculum-item">
+
+                            <i class="fas fa-circle-check"></i>
+
+                            <div>
+
+                                <strong>
+                                    Pembelajaran Aktif
+                                </strong>
+
+                                <span>
+                                    Siswa terlibat secara aktif
+                                    dalam proses pembelajaran.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="curriculum-item">
+
+                            <i class="fas fa-circle-check"></i>
+
+                            <div>
+
+                                <strong>
+                                    Pengembangan Karakter
+                                </strong>
+
+                                <span>
+                                    Pendidikan akademik disertai
+                                    pembentukan karakter positif.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="curriculum-item">
+
+                            <i class="fas fa-circle-check"></i>
+
+                            <div>
+
+                                <strong>
+                                    Teknologi Pendidikan
+                                </strong>
+
+                                <span>
+                                    Teknologi digunakan sebagai
+                                    media pendukung pembelajaran.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="curriculum-item">
+
+                            <i class="fas fa-circle-check"></i>
+
+                            <div>
+
+                                <strong>
+                                    Kolaborasi
+                                </strong>
+
+                                <span>
+                                    Mendorong siswa bekerja sama
+                                    dalam berbagai proyek dan kegiatan.
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         JADWAL PELAJARAN
+    ========================================== -->
+
+    <section class="section schedule-section">
+
+        <div class="container">
+
+            <div class="section-heading center">
+
+                <span class="section-badge">
+                    <i class="fas fa-calendar-days"></i>
+                    Jadwal
+                </span>
+
+                <h2>
+                    Jadwal
+                    <span>Pelajaran</span>
+                </h2>
+
+                <p>
+                    Contoh jadwal pelajaran siswa
+                    SMA Negeri 1 Nusantara.
+                </p>
+
+            </div>
+
+
+            <div class="schedule-table-wrapper">
+
+                <table class="schedule-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Hari
+                            </th>
+
+                            <th>
+                                Kelas
+                            </th>
+
+                            <th>
+                                Mata Pelajaran
+                            </th>
+
+                            <th>
+                                Guru
+                            </th>
+
+                            <th>
+                                Jam
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+
+                            <td class="schedule-day">
+                                Senin
+                            </td>
+
+                            <td>
+                                <span class="schedule-class">
+                                    X IPA 1
+                                </span>
+                            </td>
+
+                            <td>
+                                Matematika
+                            </td>
+
+                            <td>
+                                Budi Santoso, S.Pd.
+                            </td>
+
+                            <td>
+                                07.00 - 08.30
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td class="schedule-day">
+                                Senin
+                            </td>
+
+                            <td>
+                                <span class="schedule-class">
+                                    X IPA 1
+                                </span>
+                            </td>
+
+                            <td>
+                                Bahasa Indonesia
+                            </td>
+
+                            <td>
+                                Siti Rahma, S.Pd.
+                            </td>
+
+                            <td>
+                                08.45 - 10.15
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td class="schedule-day">
+                                Selasa
+                            </td>
+
+                            <td>
+                                <span class="schedule-class">
+                                    X IPA 1
+                                </span>
+                            </td>
+
+                            <td>
+                                Fisika
+                            </td>
+
+                            <td>
+                                Ahmad Fauzan, S.Pd.
+                            </td>
+
+                            <td>
+                                07.00 - 08.30
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td class="schedule-day">
+                                Selasa
+                            </td>
+
+                            <td>
+                                <span class="schedule-class">
+                                    X IPA 1
+                                </span>
+                            </td>
+
+                            <td>
+                                Bahasa Inggris
+                            </td>
+
+                            <td>
+                                Dewi Lestari, S.Pd.
+                            </td>
+
+                            <td>
+                                08.45 - 10.15
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td class="schedule-day">
+                                Rabu
+                            </td>
+
+                            <td>
+                                <span class="schedule-class">
+                                    X IPA 1
+                                </span>
+                            </td>
+
+                            <td>
+                                Kimia
+                            </td>
+
+                            <td>
+                                Rina Wulandari, S.Pd.
+                            </td>
+
+                            <td>
+                                07.00 - 08.30
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td class="schedule-day">
+                                Kamis
+                            </td>
+
+                            <td>
+                                <span class="schedule-class">
+                                    X IPA 1
+                                </span>
+                            </td>
+
+                            <td>
+                                Informatika
+                            </td>
+
+                            <td>
+                                Andi Pratama, S.Kom.
+                            </td>
+
+                            <td>
+                                09.00 - 10.30
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td class="schedule-day">
+                                Jumat
+                            </td>
+
+                            <td>
+                                <span class="schedule-class">
+                                    X IPA 1
+                                </span>
+                            </td>
+
+                            <td>
+                                Pendidikan Jasmani
+                            </td>
+
+                            <td>
+                                Fajar Hidayat, S.Pd.
+                            </td>
+
+                            <td>
+                                07.00 - 08.30
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         KALENDER AKADEMIK
+    ========================================== -->
+
+    <section class="section calendar-section">
+
+        <div class="container">
+
+            <div class="section-heading center">
+
+                <span class="section-badge">
+                    <i class="fas fa-calendar"></i>
+                    Kalender
+                </span>
+
+                <h2>
+                    Kalender
+                    <span>Akademik</span>
+                </h2>
+
+                <p>
+                    Informasi agenda penting dalam
+                    satu tahun ajaran.
+                </p>
+
+            </div>
+
+
+            <div class="calendar-grid">
+
+                <div class="calendar-card">
+
+                    <div class="calendar-date">
+
+                        <strong>
+                            15
+                        </strong>
+
+                        <span>
+                            Jul
+                        </span>
+
+                    </div>
+
+                    <div class="calendar-content">
+
+                        <h3>
+                            Awal Tahun Ajaran
+                        </h3>
+
+                        <p>
+                            Tahun Ajaran 2027/2028
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calendar-card">
+
+                    <div class="calendar-date">
+
+                        <strong>
+                            20
+                        </strong>
+
+                        <span>
+                            Sep
+                        </span>
+
+                    </div>
+
+                    <div class="calendar-content">
+
+                        <h3>
+                            Ujian Tengah Semester
+                        </h3>
+
+                        <p>
+                            Semester Ganjil
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calendar-card">
+
+                    <div class="calendar-date">
+
+                        <strong>
+                            15
+                        </strong>
+
+                        <span>
+                            Des
+                        </span>
+
+                    </div>
+
+                    <div class="calendar-content">
+
+                        <h3>
+                            Ujian Akhir Semester
+                        </h3>
+
+                        <p>
+                            Semester Ganjil
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calendar-card">
+
+                    <div class="calendar-date">
+
+                        <strong>
+                            20
+                        </strong>
+
+                        <span>
+                            Des
+                        </span>
+
+                    </div>
+
+                    <div class="calendar-content">
+
+                        <h3>
+                            Pembagian Raport
+                        </h3>
+
+                        <p>
+                            Semester Ganjil
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calendar-card">
+
+                    <div class="calendar-date">
+
+                        <strong>
+                            06
+                        </strong>
+
+                        <span>
+                            Jan
+                        </span>
+
+                    </div>
+
+                    <div class="calendar-content">
+
+                        <h3>
+                            Awal Semester Genap
+                        </h3>
+
+                        <p>
+                            Tahun Ajaran 2027/2028
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calendar-card">
+
+                    <div class="calendar-date">
+
+                        <strong>
+                            10
+                        </strong>
+
+                        <span>
+                            Jun
+                        </span>
+
+                    </div>
+
+                    <div class="calendar-content">
+
+                        <h3>
+                            Ujian Akhir Tahun
+                        </h3>
+
+                        <p>
+                            Semester Genap
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         PROGRAM UNGGULAN
+    ========================================== -->
+
+    <section class="section program-section">
+
+        <div class="container">
+
+            <div class="section-heading center">
+
+                <span class="section-badge">
+                    Program Unggulan
+                </span>
+
+                <h2>
+                    Pengembangan
+                    <span>Potensi Siswa</span>
+                </h2>
+
+                <p>
+                    Berbagai program untuk membantu siswa
+                    berkembang sesuai minat dan bakatnya.
+                </p>
+
+            </div>
+
+
+            <div class="program-grid">
+
+                <div class="program-card">
+
+                    <div class="program-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+
+                    <h3>
+                        Kelas Prestasi
+                    </h3>
+
+                    <p>
+                        Program pembinaan khusus bagi siswa
+                        yang memiliki potensi akademik dan
+                        ingin mengikuti berbagai kompetisi.
+                    </p>
+
+                </div>
+
+
+                <div class="program-card">
+
+                    <div class="program-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+
+                    <h3>
+                        Digital School
+                    </h3>
+
+                    <p>
+                        Mengembangkan keterampilan teknologi
+                        dan literasi digital siswa untuk
+                        menghadapi dunia modern.
+                    </p>
+
+                </div>
+
+
+                <div class="program-card">
+
+                    <div class="program-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+
+                    <h3>
+                        English Program
+                    </h3>
+
+                    <p>
+                        Meningkatkan kemampuan komunikasi
+                        bahasa Inggris melalui pembelajaran
+                        dan kegiatan praktik.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         CTA
+    ========================================== -->
+
+    <section class="cta-section">
+
+        <div class="container">
+
+            <div class="cta-content">
+
+                <div class="cta-text">
+
+                    <span class="section-badge light">
+                        SMA Negeri 1 Nusantara
+                    </span>
+
+                    <h2>
+                        Siapkan Masa Depan
+                        <span>Bersama Kami</span>
+                    </h2>
+
+                    <p>
+                        Temukan berbagai program pendidikan
+                        dan kesempatan untuk mengembangkan
+                        potensi terbaikmu.
+                    </p>
+
+                </div>
+
+
+                <div class="cta-button">
+
+                    <a href="ppdb.html" class="btn btn-yellow">
+
+                        Daftar PPDB
+
+                        <i class="fas fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+
+                <div class="footer-about">
+
+                    <a href="index.html" class="logo footer-logo">
+
+                        <div class="logo-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+
+                        <div class="logo-text">
+
+                            <span class="logo-title">
+                                SMA NEGERI 1
+                            </span>
+
+                            <span class="logo-subtitle">
+                                NUSANTARA
+                            </span>
+
+                        </div>
+
+                    </a>
+
+
+                    <p>
+                        Mencetak generasi unggul, berkarakter,
+                        kreatif, dan siap menghadapi masa depan.
+                    </p>
+
+
+                    <div class="social-links">
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+
+                        <a href="#" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+
+                        <a href="#" aria-label="TikTok">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>
+                        Menu
+                    </h4>
+
+                    <a href="index.html">
+                        Home
+                    </a>
+
+                    <a href="profil.html">
+                        Profil
+                    </a>
+
+                    <a href="akademik.html">
+                        Akademik
+                    </a>
+
+                    <a href="guru.html">
+                        Guru & Staff
+                    </a>
+
+                    <a href="kesiswaan.html">
+                        Kesiswaan
+                    </a>
+
+                </div>
+
+
+                <div class="footer-column">
+
+                    <h4>
+                        Informasi
+                    </h4>
+
+                    <a href="berita.html">
+                        Berita
+                    </a>
+
+                    <a href="prestasi.html">
+                        Prestasi
+                    </a>
+
+                    <a href="galeri.html">
+                        Galeri
+                    </a>
+
+                    <a href="fasilitas.html">
+                        Fasilitas
+                    </a>
+
+                    <a href="ppdb.html">
+                        PPDB
+                    </a>
+
+                </div>
+
+
+                <div class="footer-column footer-contact">
+
+                    <h4>
+                        Kontak
+                    </h4>
+
+                    <p>
+                        <i class="fas fa-location-dot"></i>
+                        Jl. Pendidikan No. 123, Jakarta
+                    </p>
+
+                    <p>
+                        <i class="fas fa-phone"></i>
+                        (021) 1234567
+                    </p>
+
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        info@sman1nusantara.sch.id
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2027 SMA Negeri 1 Nusantara.
+                    All Rights Reserved.
+                </p>
+
+                <p>
+                    Dibuat dengan ❤️ untuk pendidikan Indonesia.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>

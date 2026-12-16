@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Digital - Beranda</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ====== TOP BAR ====== -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="fas fa-phone"></i> (021) 1234-5678</span>
+                <span><i class="fas fa-envelope"></i> info@perpustakaan.id</span>
+                <span><i class="fas fa-clock"></i> Senin-Jumat: 08:00 - 21:00</span>
+            </div>
+            <div class="top-bar-right">
+                <button id="darkModeToggle" class="dark-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <a href="login.html" class="top-login"><i class="fas fa-user"></i> Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== NAVBAR ====== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>Perpustakaan</span>
+                <span class="badge">Digital</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active">Beranda</a></li>
+                <li><a href="koleksi.html">Koleksi</a></li>
+                <li><a href="layanan.html">Layanan</a></li>
+                <li><a href="peminjaman.html">Peminjaman</a></li>
+                <li><a href="about.html">Tentang</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="koleksi.html" class="btn-search"><i class="fas fa-search"></i></a>
+                <a href="login.html" class="btn-login"><i class="fas fa-sign-in-alt"></i> Masuk</a>
+                <a href="register.html" class="btn-register">Daftar</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ====== HERO SECTION ====== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">📚 Perpustakaan Modern</span>
+                <h1>Selamat Datang di <span>Perpustakaan Digital</span></h1>
+                <p>Temukan ribuan koleksi buku, jurnal ilmiah, dan referensi digital untuk menunjang pengetahuan Anda kapan saja dan di mana saja.</p>
+                <div class="hero-buttons">
+                    <a href="koleksi.html" class="btn-primary">
+                        <i class="fas fa-search"></i> Jelajahi Koleksi
+                    </a>
+                    <a href="register.html" class="btn-secondary">
+                        <i class="fas fa-user-plus"></i> Daftar Sekarang
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="stat-number" data-count="5000">0</span>
+                        <span class="stat-label">Koleksi Buku</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-number" data-count="1200">0</span>
+                        <span class="stat-label">Anggota Aktif</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-number" data-count="3500">0</span>
+                        <span class="stat-label">E-Book Digital</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="assets/images/hero-bg.jpg" alt="Perpustakaan Digital" onerror="this.src='https://via.placeholder.com/600x450/2c3e50/ffffff?text=Perpustakaan+Digital'">
+                <div class="floating-card floating-card-1">
+                    <i class="fas fa-book"></i>
+                    <span>5.000+ Buku</span>
+                </div>
+                <div class="floating-card floating-card-2">
+                    <i class="fas fa-users"></i>
+                    <span>1.200+ Anggota</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== STATISTIK ====== -->
+    <section class="stats">
+        <div class="container">
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-book"></i></div>
+                <div class="stat-info">
+                    <h3>5.000+</h3>
+                    <p>Koleksi Buku</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h3>1.200+</h3>
+                    <p>Anggota Aktif</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-info">
+                    <h3>24/7</h3>
+                    <p>Akses Online</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-download"></i></div>
+                <div class="stat-info">
+                    <h3>3.500+</h3>
+                    <p>E-Book Digital</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-newspaper"></i></div>
+                <div class="stat-info">
+                    <h3>500+</h3>
+                    <p>Jurnal Ilmiah</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fas fa-star"></i></div>
+                <div class="stat-info">
+                    <h3>4.8/5</h3>
+                    <p>Rating Pengguna</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== KATEGORI ====== -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">KATEGORI</span>
+                    <h2>📖 Koleksi Berdasarkan Kategori</h2>
+                    <p>Temukan buku favorit Anda dari berbagai kategori</p>
+                </div>
+                <a href="koleksi.html" class="view-all">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" style="--cat-color: #3498db;">
+                    <i class="fas fa-laptop-code"></i>
+                    <h4>Teknologi</h4>
+                    <span>1.200+ Buku</span>
+                </div>
+                <div class="category-card" style="--cat-color: #e74c3c;">
+                    <i class="fas fa-flask"></i>
+                    <h4>Sains</h4>
+                    <span>850+ Buku</span>
+                </div>
+                <div class="category-card" style="--cat-color: #2ecc71;">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Bisnis</h4>
+                    <span>650+ Buku</span>
+                </div>
+                <div class="category-card" style="--cat-color: #f39c12;">
+                    <i class="fas fa-palette"></i>
+                    <h4>Seni</h4>
+                    <span>420+ Buku</span>
+                </div>
+                <div class="category-card" style="--cat-color: #9b59b6;">
+                    <i class="fas fa-heart"></i>
+                    <h4>Fiksi</h4>
+                    <span>980+ Buku</span>
+                </div>
+                <div class="category-card" style="--cat-color: #1abc9c;">
+                    <i class="fas fa-brain"></i>
+                    <h4>Psikologi</h4>
+                    <span>310+ Buku</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== BUKU TERBARU ====== -->
+    <section class="new-books">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">TERBARU</span>
+                    <h2>📚 Buku Terbaru</h2>
+                    <p>Koleksi buku terbaru yang tersedia di perpustakaan</p>
+                </div>
+                <a href="koleksi.html" class="view-all">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="book-grid" id="newBooksGrid">
+                <!-- Data dari JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== BUKU POPULER ====== -->
+    <section class="popular-books" style="background: var(--light-bg); padding: 60px 0;">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">POPULER</span>
+                    <h2>🔥 Buku Paling Populer</h2>
+                    <p>Koleksi buku yang paling banyak dipinjam oleh anggota</p>
+                </div>
+                <a href="koleksi.html" class="view-all">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="book-grid" id="popularBooksGrid">
+                <!-- Data dari JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== LAYANAN ====== -->
+    <section class="services">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">LAYANAN</span>
+                    <h2>✨ Layanan Kami</h2>
+                    <p>Berbagai layanan yang kami sediakan untuk kenyamanan Anda</p>
+                </div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Pencarian Cepat</h3>
+                    <p>Temukan buku dengan mudah melalui fitur pencarian yang canggih</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Akses Mobile</h3>
+                    <p>Baca buku di mana saja melalui perangkat mobile Anda</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <h3>Audio Book</h3>
+                    <p>Nikmati buku dalam format audio untuk kenyamanan mendengarkan</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Rekomendasi</h3>
+                    <p>Dapatkan rekomendasi buku sesuai minat dan preferensi Anda</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>Klub Baca</h3>
+                    <p>Bergabung dengan komunitas pecinta buku dan diskusi literasi</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Program Literasi</h3>
+                    <p>Ikuti program dan tantangan literasi untuk meningkatkan minat baca</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== TESTIMONIAL ====== -->
+    <section class="testimonials" style="background: var(--primary); color: white; padding: 60px 0;">
+        <div class="container">
+            <div class="section-header" style="color: white;">
+                <div>
+                    <span class="section-tag" style="color: var(--secondary);">TESTIMONI</span>
+                    <h2 style="color: white;">💬 Apa Kata Mereka</h2>
+                    <p style="color: rgba(255,255,255,0.7);">Testimoni dari anggota perpustakaan kami</p>
+                </div>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left"></i>
+                        <p>Perpustakaan digital ini sangat membantu saya dalam menyelesaikan skripsi. Koleksi jurnalnya lengkap dan mudah diakses.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="assets/images/profile-avatar.jpg" alt="User" onerror="this.src='https://via.placeholder.com/50/3498db/ffffff?text=A'">
+                        <div>
+                            <h4>Andi Wijaya</h4>
+                            <span>Mahasiswa S2</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left"></i>
+                        <p>Fitur peminjaman online sangat memudahkan. Saya bisa memesan buku dari rumah dan tinggal mengambil di perpustakaan.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="assets/images/profile-avatar.jpg" alt="User" onerror="this.src='https://via.placeholder.com/50/2ecc71/ffffff?text=S'">
+                        <div>
+                            <h4>Siti Rahma</h4>
+                            <span>Guru</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left"></i>
+                        <p>Koleksi e-booknya sangat beragam dan selalu update. Saya jadi bisa membaca buku-buku terbaru tanpa harus membeli.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="assets/images/profile-avatar.jpg" alt="User" onerror="this.src='https://via.placeholder.com/50/e74c3c/ffffff?text=B'">
+                        <div>
+                            <h4>Budi Santoso</h4>
+                            <span>Penulis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CTA SECTION ====== -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>📖 Siap Memulai Petualangan Membaca?</h2>
+                <p>Daftar sekarang dan akses ribuan koleksi buku dan jurnal ilmiah secara gratis</p>
+                <div class="cta-buttons">
+                    <a href="register.html" class="btn-primary"><i class="fas fa-user-plus"></i> Daftar Gratis</a>
+                    <a href="koleksi.html" class="btn-secondary"><i class="fas fa-search"></i> Jelajahi Koleksi</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3><i class="fas fa-book-open"></i> Perpustakaan Digital</h3>
+                    <p>Membangun budaya literasi melalui akses informasi yang mudah dan cepat untuk semua lapisan masyarakat.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="koleksi.html">Koleksi</a></li>
+                        <li><a href="layanan.html">Layanan</a></li>
+                        <li><a href="peminjaman.html">Peminjaman</a></li>
+                        <li><a href="about.html">Tentang</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Layanan</h4>
+                    <ul>
+                        <li><a href="#">Peminjaman Buku</a></li>
+                        <li><a href="#">Pengembalian</a></li>
+                        <li><a href="#">E-Book Digital</a></li>
+                        <li><a href="#">Jurnal Ilmiah</a></li>
+                        <li><a href="#">Klub Baca</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Kontak</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Pendidikan No. 123, Jakarta</p>
+                    <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+                    <p><i class="fas fa-envelope"></i> info@perpustakaan.id</p>
+                    <p><i class="fas fa-clock"></i> Senin-Jumat: 08:00-21:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Perpustakaan Digital. All Rights Reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Kebijakan Privasi</a>
+                    <a href="#">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ====== SCROLL TO TOP ====== -->
+    <button id="scrollToTop" class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

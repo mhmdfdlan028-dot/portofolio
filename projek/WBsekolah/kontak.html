@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Kontak - SMA Negeri 1 Nusantara</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+>
+
+<!-- Font Awesome -->
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
+
+<!-- CSS Utama -->
+<link rel="stylesheet" href="css/style.css">
+
+<!-- CSS Khusus Halaman Kontak -->
+<style>
+    /* ==============================
+       CONTACT PAGE
+    ============================== */
+
+    .contact-page {
+        background: #ffffff;
+    }
+
+    .contact-page .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.2fr);
+        gap: 32px;
+        align-items: stretch;
+    }
+
+    /* ==============================
+       CONTACT INFO
+    ============================== */
+
+    .contact-page .contact-info {
+        background: linear-gradient(145deg, #0d47a1, #1565c0);
+        color: #ffffff;
+        padding: 35px;
+        border-radius: 22px;
+        box-shadow: 0 15px 35px rgba(13, 71, 161, 0.15);
+    }
+
+    .contact-page .contact-info h2 {
+        margin: 0 0 12px;
+        font-family: "Poppins", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .contact-page .contact-info > p {
+        margin: 0;
+        line-height: 1.8;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .contact-page .contact-list {
+        margin-top: 28px;
+    }
+
+    .contact-page .contact-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 24px;
+    }
+
+    .contact-page .contact-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .contact-page .contact-icon {
+        flex: 0 0 45px;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.13);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        font-size: 17px;
+    }
+
+    .contact-page .contact-item-content {
+        min-width: 0;
+    }
+
+    .contact-page .contact-item h4 {
+        margin: 2px 0 5px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .contact-page .contact-item span,
+    .contact-page .contact-item a {
+        display: block;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 13px;
+        line-height: 1.6;
+        text-decoration: none;
+        word-break: break-word;
+    }
+
+    .contact-page .contact-item a:hover {
+        color: #ffffff;
+    }
+
+    /* ==============================
+       CONTACT FORM
+    ============================== */
+
+    .contact-page .contact-form {
+        padding: 35px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 22px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+
+    .contact-page .contact-form h2 {
+        margin: 0 0 7px;
+        color: #1e293b;
+        font-family: "Poppins", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+    .contact-page .contact-form-description {
+        margin: 0 0 25px;
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .contact-page .form-group {
+        margin-bottom: 18px;
+    }
+
+    .contact-page .form-group label {
+        display: block;
+        margin-bottom: 7px;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .contact-page .form-control {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 13px 15px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #ffffff;
+        color: #1e293b;
+        font-family: "Inter", sans-serif;
+        font-size: 14px;
+        outline: none;
+        transition: all 0.2s ease;
+    }
+
+    .contact-page .form-control::placeholder {
+        color: #94a3b8;
+    }
+
+    .contact-page .form-control:focus {
+        border-color: #1976d2;
+        box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+    }
+
+    .contact-page textarea.form-control {
+        min-height: 145px;
+        resize: vertical;
+    }
+
+    .contact-page .form-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        cursor: pointer;
+        border: none;
+    }
+
+    /* ==============================
+       MAP
+    ============================== */
+
+    .contact-page .contact-map-wrapper {
+        margin-top: 32px;
+    }
+
+    .contact-page .contact-map-title {
+        margin: 0 0 14px;
+        color: #1e293b;
+        font-family: "Poppins", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+    .contact-page .contact-map {
+        width: 100%;
+        height: 350px;
+        overflow: hidden;
+        background: #e2e8f0;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    .contact-page .contact-map iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    /* ==============================
+       SUCCESS MESSAGE
+    ============================== */
+
+    .contact-page .contact-success {
+        display: none;
+        margin-bottom: 20px;
+        padding: 12px 15px;
+        border-radius: 10px;
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        color: #047857;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .contact-page .contact-success.show {
+        display: block;
+    }
+
+    /* ==============================
+       RESPONSIVE TABLET
+    ============================== */
+
+    @media (max-width: 900px) {
+        .contact-page .contact-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .contact-page .contact-info,
+        .contact-page .contact-form {
+            padding: 30px;
+        }
+    }
+
+    /* ==============================
+       RESPONSIVE MOBILE
+    ============================== */
+
+    @media (max-width: 576px) {
+        .contact-page .contact-info,
+        .contact-page .contact-form {
+            padding: 23px;
+            border-radius: 17px;
+        }
+
+        .contact-page .contact-info h2,
+        .contact-page .contact-form h2 {
+            font-size: 22px;
+        }
+
+        .contact-page .contact-item {
+            gap: 12px;
+        }
+
+        .contact-page .contact-icon {
+            flex-basis: 40px;
+            width: 40px;
+            height: 40px;
+            font-size: 15px;
+        }
+
+        .contact-page .contact-map {
+            height: 280px;
+            border-radius: 16px;
+        }
+
+        .contact-page .form-submit {
+            width: 100%;
+        }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<!-- ==============================
+     NAVBAR
+============================== -->
+
+<header class="navbar">
+    <div class="container nav-container">
+
+```
+    <a href="index.html" class="logo">
+        <div class="logo-icon">
+            <i class="fas fa-school"></i>
+        </div>
+
+        <div class="logo-text">
+            <span class="logo-title">SMA NEGERI 1</span>
+            <span class="logo-subtitle">NUSANTARA</span>
+        </div>
+    </a>
+
+    <nav class="nav-menu" id="navMenu">
+
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="profil.html" class="nav-link">Profil</a>
+        <a href="akademik.html" class="nav-link">Akademik</a>
+        <a href="guru.html" class="nav-link">Guru &amp; Staff</a>
+        <a href="kesiswaan.html" class="nav-link">Kesiswaan</a>
+        <a href="berita.html" class="nav-link">Berita</a>
+        <a href="prestasi.html" class="nav-link">Prestasi</a>
+        <a href="galeri.html" class="nav-link">Galeri</a>
+        <a href="ppdb.html" class="nav-link">PPDB</a>
+        <a href="kontak.html" class="nav-link active">Kontak</a>
+
+        <a href="pendaftaran.html" class="btn btn-yellow">
+            Daftar Sekarang
+        </a>
+
+    </nav>
+
+    <button
+        type="button"
+        class="mobile-menu"
+        id="mobileMenu"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+    >
+        <i class="fas fa-bars"></i>
+    </button>
+
+</div>
+```
+
+</header>
+
+<!-- ==============================
+     PAGE HERO
+============================== -->
+
+<section class="page-hero">
+
+```
+<div class="container page-hero-content">
+
+    <span class="section-badge">
+        <i class="fas fa-envelope"></i>
+        Hubungi Kami
+    </span>
+
+    <h1>
+        Kontak
+        <span>Sekolah</span>
+    </h1>
+
+    <p>
+        Silakan hubungi kami untuk mendapatkan informasi
+        lebih lanjut mengenai SMA Negeri 1 Nusantara.
+    </p>
+
+    <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Kontak</span>
+    </div>
+
+</div>
+```
+
+</section>
+
+<!-- ==============================
+     CONTACT CONTENT
+============================== -->
+
+<main class="section contact-page">
+
+```
+<div class="container">
+
+    <div class="contact-grid">
+
+        <!-- CONTACT INFORMATION -->
+        <div class="contact-info">
+
+            <h2>Hubungi Kami</h2>
+
+            <p>
+                Kami siap membantu memberikan informasi mengenai
+                sekolah, akademik, PPDB, kegiatan siswa, dan
+                informasi lainnya.
+            </p>
+
+            <div class="contact-list">
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fas fa-location-dot"></i>
+                    </div>
+
+                    <div class="contact-item-content">
+                        <h4>Alamat</h4>
+                        <span>
+                            Jl. Pendidikan No. 123, Jakarta, Indonesia
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+
+                    <div class="contact-item-content">
+                        <h4>Telepon</h4>
+                        <a href="tel:+62211234567">
+                            (021) 1234567
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+
+                    <div class="contact-item-content">
+                        <h4>Email</h4>
+                        <a href="mailto:info@sman1nusantara.sch.id">
+                            info@sman1nusantara.sch.id
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+
+                    <div class="contact-item-content">
+                        <h4>Jam Operasional</h4>
+                        <span>
+                            Senin - Jumat, 07.00 - 15.00 WIB
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTACT FORM -->
+        <div class="contact-form">
+
+            <h2>Kirim Pesan</h2>
+
+            <p class="contact-form-description">
+                Isi formulir berikut dan sampaikan pertanyaan
+                atau pesan Anda kepada pihak sekolah.
+            </p>
+
+            <div
+                class="contact-success"
+                id="contactSuccess"
+                role="alert"
+            >
+                <i class="fas fa-circle-check"></i>
+                Terima kasih! Pesan Anda berhasil dikirim.
+            </div>
+
+            <form id="contactForm">
+
+                <div class="form-group">
+                    <label for="contactName">
+                        Nama Lengkap
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contactName"
+                        name="name"
+                        class="form-control"
+                        placeholder="Masukkan nama Anda"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="contactEmail">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="contactEmail"
+                        name="email"
+                        class="form-control"
+                        placeholder="Masukkan email Anda"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="contactSubject">
+                        Subjek
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contactSubject"
+                        name="subject"
+                        class="form-control"
+                        placeholder="Masukkan subjek pesan"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="contactMessage">
+                        Pesan
+                    </label>
+
+                    <textarea
+                        id="contactMessage"
+                        name="message"
+                        class="form-control"
+                        placeholder="Tuliskan pesan Anda..."
+                        required
+                    ></textarea>
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary form-submit"
+                >
+                    Kirim Pesan
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAP -->
+    <div class="contact-map-wrapper">
+
+        <h2 class="contact-map-title">
+            Lokasi Sekolah
+        </h2>
+
+        <div class="contact-map">
+
+            <iframe
+                src="https://www.google.com/maps?q=Jakarta%20Indonesia&output=embed"
+                title="Lokasi SMA Negeri 1 Nusantara"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+
+        </div>
+
+    </div>
+
+</div>
+```
+
+</main>
+
+<!-- ==============================
+     SCRIPT
+============================== -->
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const contactForm = document.getElementById("contactForm");
+        const contactSuccess = document.getElementById("contactSuccess");
+
+        if (contactForm) {
+
+            contactForm.addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                contactSuccess.classList.add("show");
+
+                contactForm.reset();
+
+                setTimeout(function () {
+                    contactSuccess.classList.remove("show");
+                }, 5000);
+
+            });
+
+        }
+
+    });
+</script>
+
+<!-- JS Utama -->
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

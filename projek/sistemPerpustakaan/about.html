@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - Perpustakaan Digital</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="fas fa-phone"></i> (021) 1234-5678</span>
+                <span><i class="fas fa-envelope"></i> info@perpustakaan.id</span>
+            </div>
+            <div class="top-bar-right">
+                <button id="darkModeToggle" class="dark-toggle"><i class="fas fa-moon"></i></button>
+                <a href="login.html" class="top-login"><i class="fas fa-user"></i> Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>Perpustakaan</span>
+                <span class="badge">Digital</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="koleksi.html">Koleksi</a></li>
+                <li><a href="layanan.html">Layanan</a></li>
+                <li><a href="peminjaman.html">Peminjaman</a></li>
+                <li><a href="about.html" class="active">Tentang</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="koleksi.html" class="btn-search"><i class="fas fa-search"></i></a>
+                <a href="login.html" class="btn-login"><i class="fas fa-sign-in-alt"></i> Masuk</a>
+                <a href="register.html" class="btn-register">Daftar</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>📖 Tentang Kami</h1>
+            <p>Mengenal lebih dekat Perpustakaan Digital</p>
+        </div>
+    </section>
+
+    <!-- About Content -->
+    <section style="padding: 60px 0;">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <i class="fas fa-book-open" style="font-size: 64px; color: var(--secondary);"></i>
+                </div>
+                <h2 style="color: var(--primary); font-size: 28px; margin-bottom: 16px; text-align: center;">Selamat Datang di Perpustakaan Digital</h2>
+                <p style="color: var(--gray); font-size: 16px; line-height: 1.8; margin-bottom: 24px; text-align: center;">
+                    Perpustakaan Digital adalah platform literasi modern yang bertujuan untuk memberikan akses mudah 
+                    dan cepat ke berbagai koleksi buku, jurnal ilmiah, dan referensi digital untuk semua kalangan.
+                </p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 40px 0;">
+                    <div style="background: var(--light-bg); padding: 24px; border-radius: var(--border-radius);">
+                        <i class="fas fa-bullseye" style="color: var(--secondary); font-size: 28px; margin-bottom: 12px;"></i>
+                        <h3 style="color: var(--primary); font-size: 18px; margin-bottom: 8px;">Visi</h3>
+                        <p style="color: var(--gray); font-size: 14px; line-height: 1.6;">Menjadi pusat literasi digital terdepan yang mendukung pendidikan dan pengembangan pengetahuan masyarakat.</p>
+                    </div>
+                    <div style="background: var(--light-bg); padding: 24px; border-radius: var(--border-radius);">
+                        <i class="fas fa-rocket" style="color: var(--secondary); font-size: 28px; margin-bottom: 12px;"></i>
+                        <h3 style="color: var(--primary); font-size: 18px; margin-bottom: 8px;">Misi</h3>
+                        <p style="color: var(--gray); font-size: 14px; line-height: 1.6;">Menyediakan akses informasi berkualitas, membangun budaya literasi, dan mendukung pembelajaran sepanjang hayat.</p>
+                    </div>
+                </div>
+                
+                <div style="margin: 40px 0;">
+                    <h3 style="color: var(--primary); font-size: 20px; margin-bottom: 16px;">📊 Statistik Perpustakaan</h3>
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+                        <div style="background: var(--light-bg); padding: 20px; border-radius: var(--border-radius); text-align: center;">
+                            <span style="font-size: 28px; font-weight: 700; color: var(--secondary);">5K+</span>
+                            <p style="color: var(--gray); font-size: 13px;">Buku</p>
+                        </div>
+                        <div style="background: var(--light-bg); padding: 20px; border-radius: var(--border-radius); text-align: center;">
+                            <span style="font-size: 28px; font-weight: 700; color: var(--secondary);">1.2K</span>
+                            <p style="color: var(--gray); font-size: 13px;">Anggota</p>
+                        </div>
+                        <div style="background: var(--light-bg); padding: 20px; border-radius: var(--border-radius); text-align: center;">
+                            <span style="font-size: 28px; font-weight: 700; color: var(--secondary);">3.5K</span>
+                            <p style="color: var(--gray); font-size: 13px;">E-Book</p>
+                        </div>
+                        <div style="background: var(--light-bg); padding: 20px; border-radius: var(--border-radius); text-align: center;">
+                            <span style="font-size: 28px; font-weight: 700; color: var(--secondary);">500+</span>
+                            <p style="color: var(--gray); font-size: 13px;">Jurnal</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: var(--light-bg); padding: 32px; border-radius: var(--border-radius); margin-top: 40px;">
+                    <h3 style="color: var(--primary); font-size: 20px; margin-bottom: 16px;">🏆 Penghargaan</h3>
+                    <ul style="display: grid; gap: 12px;">
+                        <li style="display: flex; align-items: center; gap: 12px; color: var(--gray);">
+                            <i class="fas fa-award" style="color: var(--accent-warning);"></i>
+                            Perpustakaan Digital Terbaik 2025
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 12px; color: var(--gray);">
+                            <i class="fas fa-award" style="color: var(--accent-warning);"></i>
+                            Inovasi Literasi Digital 2024
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 12px; color: var(--gray);">
+                            <i class="fas fa-award" style="color: var(--accent-warning);"></i>
+                            Layanan Perpustakaan Terbaik 2023
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <h3><i class="fas fa-book-open"></i> Perpustakaan Digital</h3>
+                    <p>Membangun budaya literasi melalui akses informasi yang mudah dan cepat untuk semua.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Menu</h4>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="koleksi.html">Koleksi</a></li>
+                        <li><a href="layanan.html">Layanan</a></li>
+                        <li><a href="about.html">Tentang</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Layanan</h4>
+                    <ul>
+                        <li><a href="#">Peminjaman</a></li>
+                        <li><a href="#">Pengembalian</a></li>
+                        <li><a href="#">E-Book</a></li>
+                        <li><a href="#">Jurnal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Kontak</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Pendidikan No. 123</p>
+                    <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+                    <p><i class="fas fa-envelope"></i> info@perpustakaan.id</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Perpustakaan Digital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollToTop" class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

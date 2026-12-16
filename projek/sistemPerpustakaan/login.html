@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Perpustakaan Digital</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dark-mode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .auth-page {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: var(--light-bg);
+        }
+        .auth-card {
+            background: var(--white);
+            padding: 48px 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 440px;
+            transition: var(--transition);
+        }
+        .auth-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+        .auth-card .auth-logo {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .auth-card .auth-logo i {
+            font-size: 48px;
+            color: var(--secondary);
+            background: rgba(52, 152, 219, 0.1);
+            padding: 16px;
+            border-radius: 50%;
+        }
+        .auth-card h2 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        .auth-card .subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: var(--primary);
+            font-size: 14px;
+        }
+        .form-group .input-wrapper {
+            position: relative;
+        }
+        .form-group .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 14px 14px 44px;
+            border: 2px solid var(--light-gray);
+            border-radius: var(--border-radius-sm);
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--white);
+            color: var(--primary);
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.1);
+        }
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        .form-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray);
+            cursor: pointer;
+        }
+        .form-options a {
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        .form-options a:hover {
+            text-decoration: underline;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--secondary);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius-sm);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-submit:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.3);
+        }
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+            color: var(--gray);
+            font-size: 14px;
+        }
+        .auth-footer a {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        .alert {
+            padding: 12px 16px;
+            border-radius: var(--border-radius-sm);
+            margin-bottom: 16px;
+            display: none;
+            font-size: 14px;
+        }
+        .alert.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+            border-left: 4px solid #dc3545;
+        }
+        .alert.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+            border-left: 4px solid #28a745;
+        }
+        .social-login {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .social-login p {
+            color: var(--gray);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        .social-login .social-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .social-login .social-buttons a {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+            color: var(--gray);
+        }
+        .social-login .social-buttons a:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        body.dark-mode .auth-card {
+            background: #1a1a2e;
+        }
+        body.dark-mode .auth-card h2 {
+            color: var(--white);
+        }
+        body.dark-mode .form-group input {
+            background: #121212;
+            border-color: #333;
+            color: var(--white);
+        }
+        body.dark-mode .form-group label {
+            color: var(--white);
+        }
+        body.dark-mode .auth-footer {
+            border-top-color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="fas fa-phone"></i> (021) 1234-5678</span>
+                <span><i class="fas fa-envelope"></i> info@perpustakaan.id</span>
+            </div>
+            <div class="top-bar-right">
+                <button id="darkModeToggle" class="dark-toggle"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Section -->
+    <section class="auth-page">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <h2>🔐 Selamat Datang Kembali</h2>
+            <p class="subtitle">Masukkan email dan password untuk melanjutkan</p>
+            
+            <div id="alertMessage" class="alert"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="contoh@email.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Masukkan password" required>
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <label>
+                        <input type="checkbox" id="remember"> Ingat saya
+                    </label>
+                    <a href="#">Lupa password?</a>
+                </div>
+                
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-sign-in-alt"></i> Masuk
+                </button>
+            </form>
+            
+            <div class="social-login">
+                <p>Atau masuk dengan</p>
+                <div class="social-buttons">
+                    <a href="#"><i class="fab fa-google"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            
+            <div class="auth-footer">
+                Belum punya akun? <a href="register.html">Daftar sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Perpustakaan Digital. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const remember = document.getElementById('remember').checked;
+            const alertEl = document.getElementById('alertMessage');
+            
+            // Validasi sederhana
+            if (email === 'admin@perpustakaan.id' && password === 'admin123') {
+                alertEl.className = 'alert success';
+                alertEl.textContent = '✅ Login berhasil! Mengalihkan...';
+                
+                if (remember) {
+                    localStorage.setItem('userEmail', email);
+                }
+                
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            } else {
+                alertEl.className = 'alert error';
+                alertEl.textContent = '❌ Email atau password salah! Silakan coba lagi.';
+                
+                // Efek shake
+                const card = document.querySelector('.auth-card');
+                card.style.animation = 'shake 0.5s ease';
+                setTimeout(() => {
+                    card.style.animation = '';
+                }, 500);
+            }
+        });
+
+        // Style untuk shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                20% { transform: translateX(-10px); }
+                40% { transform: translateX(10px); }
+                60% { transform: translateX(-5px); }
+                80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

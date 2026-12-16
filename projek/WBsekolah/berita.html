@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Berita - SMA Negeri 1 Nusantara</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .news-section {
+            background: #fff;
+        }
+
+        .news-intro {
+            max-width: 760px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .news-intro h2 {
+            font-family: "Poppins", sans-serif;
+            font-size: clamp(30px,4vw,44px);
+            color: #1e293b;
+            margin: 18px 0;
+        }
+
+        .news-intro h2 span {
+            color: #1976d2;
+        }
+
+        .news-intro p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        .news-tools {
+            margin: 45px auto;
+            max-width: 650px;
+        }
+
+        .news-search {
+            position: relative;
+        }
+
+        .news-search i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #1976d2;
+        }
+
+        .news-search input {
+            width: 100%;
+            height: 58px;
+            padding: 0 20px 0 52px;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            outline: none;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .news-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 45px;
+        }
+
+        .news-filter button {
+            padding: 10px 18px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            color: #64748b;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .news-filter button.active,
+        .news-filter button:hover {
+            background: #0d47a1;
+            color: white;
+            border-color: #0d47a1;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 25px;
+        }
+
+        .news-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+            transition: .3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(13,71,161,.12);
+        }
+
+        .news-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .news-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .news-content {
+            padding: 22px;
+        }
+
+        .news-category {
+            color: #1976d2;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .news-content h3 {
+            font-family: "Poppins",sans-serif;
+            font-size: 18px;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        .news-content p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .news-date {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .news-link {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 15px;
+            color: #0d47a1;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .no-news {
+            display: none;
+            text-align: center;
+            padding: 50px;
+            color: #64748b;
+        }
+
+        @media(max-width:900px) {
+            .news-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media(max-width:600px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-container">
+
+        <a href="index.html" class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-school"></i>
+            </div>
+            <div class="logo-text">
+                <span class="logo-title">SMA NEGERI 1</span>
+                <span class="logo-subtitle">NUSANTARA</span>
+            </div>
+        </a>
+
+        <nav class="nav-menu" id="navMenu">
+
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="profil.html" class="nav-link">Profil</a>
+            <a href="akademik.html" class="nav-link">Akademik</a>
+            <a href="guru.html" class="nav-link">Guru & Staff</a>
+            <a href="kesiswaan.html" class="nav-link">Kesiswaan</a>
+            <a href="berita.html" class="nav-link active">Berita</a>
+            <a href="prestasi.html" class="nav-link">Prestasi</a>
+            <a href="galeri.html" class="nav-link">Galeri</a>
+            <a href="ppdb.html" class="nav-link">PPDB</a>
+            <a href="kontak.html" class="nav-link">Kontak</a>
+
+            <a href="pendaftaran.html" class="btn btn-yellow nav-btn">
+                Daftar Sekarang
+            </a>
+        </nav>
+
+        <button class="mobile-menu" id="mobileMenu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+    </div>
+</header>
+
+
+<section class="page-hero">
+
+    <div class="container page-hero-content">
+
+        <span class="section-badge">
+            <i class="fas fa-newspaper"></i>
+            Informasi Sekolah
+        </span>
+
+        <h1>
+            Berita &
+            <span>Informasi</span>
+        </h1>
+
+        <p>
+            Informasi terbaru seputar kegiatan,
+            pengumuman, dan perkembangan SMA Negeri 1 Nusantara.
+        </p>
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Berita</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section news-section">
+
+    <div class="container">
+
+        <div class="news-intro">
+
+            <span class="section-badge">
+                Berita Terbaru
+            </span>
+
+            <h2>
+                Kabar Terbaru
+                <span>Sekolah</span>
+            </h2>
+
+            <p>
+                Ikuti berbagai informasi terbaru mengenai
+                kegiatan dan program sekolah.
+            </p>
+
+        </div>
+
+
+        <div class="news-tools">
+
+            <div class="news-search">
+                <i class="fas fa-search"></i>
+
+                <input
+                    type="text"
+                    id="newsSearch"
+                    placeholder="Cari berita..."
+                >
+            </div>
+
+        </div>
+
+
+        <div class="news-filter">
+
+            <button class="active" data-category="all">
+                Semua
+            </button>
+
+            <button data-category="kegiatan">
+                Kegiatan
+            </button>
+
+            <button data-category="pengumuman">
+                Pengumuman
+            </button>
+
+            <button data-category="pendidikan">
+                Pendidikan
+            </button>
+
+        </div>
+
+
+        <div class="news-grid" id="newsGrid">
+
+            <article class="news-card" data-category="kegiatan">
+
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=80" alt="Kegiatan sekolah">
+                </div>
+
+                <div class="news-content">
+
+                    <span class="news-category">
+                        KEGIATAN
+                    </span>
+
+                    <h3>
+                        Semarak Kegiatan Pentas Seni Sekolah
+                    </h3>
+
+                    <p>
+                        Siswa SMA Negeri 1 Nusantara mengikuti
+                        kegiatan pentas seni dengan penuh antusias.
+                    </p>
+
+                    <span class="news-date">
+                        <i class="far fa-calendar"></i>
+                        25 Agustus 2026
+                    </span>
+
+                    <br>
+
+                    <a href="#" class="news-link">
+                        Baca Selengkapnya
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+            </article>
+
+
+            <article class="news-card" data-category="pendidikan">
+
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80" alt="Pembelajaran">
+                </div>
+
+                <div class="news-content">
+
+                    <span class="news-category">
+                        PENDIDIKAN
+                    </span>
+
+                    <h3>
+                        Program Pembelajaran Berbasis Teknologi
+                    </h3>
+
+                    <p>
+                        Sekolah terus mengembangkan pembelajaran
+                        digital untuk meningkatkan kualitas pendidikan.
+                    </p>
+
+                    <span class="news-date">
+                        <i class="far fa-calendar"></i>
+                        20 Agustus 2026
+                    </span>
+
+                    <br>
+
+                    <a href="#" class="news-link">
+                        Baca Selengkapnya
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+            </article>
+
+
+            <article class="news-card" data-category="pengumuman">
+
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=900&q=80" alt="Pengumuman sekolah">
+                </div>
+
+                <div class="news-content">
+
+                    <span class="news-category">
+                        PENGUMUMAN
+                    </span>
+
+                    <h3>
+                        Informasi Jadwal Ujian Semester
+                    </h3>
+
+                    <p>
+                        Berikut informasi mengenai jadwal ujian
+                        semester untuk seluruh siswa.
+                    </p>
+
+                    <span class="news-date">
+                        <i class="far fa-calendar"></i>
+                        18 Agustus 2026
+                    </span>
+
+                    <br>
+
+                    <a href="#" class="news-link">
+                        Baca Selengkapnya
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+            </article>
+
+
+            <article class="news-card" data-category="kegiatan">
+
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=80" alt="Kegiatan siswa">
+                </div>
+
+                <div class="news-content">
+
+                    <span class="news-category">
+                        KEGIATAN
+                    </span>
+
+                    <h3>
+                        Kegiatan Bakti Sosial Siswa
+                    </h3>
+
+                    <p>
+                        Para siswa melaksanakan kegiatan sosial
+                        sebagai bentuk kepedulian terhadap masyarakat.
+                    </p>
+
+                    <span class="news-date">
+                        <i class="far fa-calendar"></i>
+                        15 Agustus 2026
+                    </span>
+
+                    <br>
+
+                    <a href="#" class="news-link">
+                        Baca Selengkapnya
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+            </article>
+
+
+            <article class="news-card" data-category="pendidikan">
+
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80" alt="Seminar">
+                </div>
+
+                <div class="news-content">
+
+                    <span class="news-category">
+                        PENDIDIKAN
+                    </span>
+
+                    <h3>
+                        Seminar Motivasi Untuk Siswa
+                    </h3>
+
+                    <p>
+                        Sekolah mengadakan seminar motivasi
+                        untuk meningkatkan semangat belajar siswa.
+                    </p>
+
+                    <span class="news-date">
+                        <i class="far fa-calendar"></i>
+                        10 Agustus 2026
+                    </span>
+
+                    <br>
+
+                    <a href="#" class="news-link">
+                        Baca Selengkapnya
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+            </article>
+
+
+            <article class="news-card" data-category="pengumuman">
+
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" alt="Sekolah">
+                </div>
+
+                <div class="news-content">
+
+                    <span class="news-category">
+                        PENGUMUMAN
+                    </span>
+
+                    <h3>
+                        Informasi Libur Sekolah
+                    </h3>
+
+                    <p>
+                        Informasi mengenai jadwal libur dan kegiatan
+                        sekolah selama periode tertentu.
+                    </p>
+
+                    <span class="news-date">
+                        <i class="far fa-calendar"></i>
+                        5 Agustus 2026
+                    </span>
+
+                    <br>
+
+                    <a href="#" class="news-link">
+                        Baca Selengkapnya
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+            </article>
+
+        </div>
+
+
+        <div class="no-news" id="noNews">
+
+            <i class="fas fa-newspaper fa-2x"></i>
+
+            <h3>
+                Berita tidak ditemukan
+            </h3>
+
+            <p>
+                Coba gunakan kata kunci lainnya.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+const search = document.getElementById("newsSearch");
+const cards = document.querySelectorAll(".news-card");
+const buttons = document.querySelectorAll(".news-filter button");
+const noNews = document.getElementById("noNews");
+
+let currentCategory = "all";
+
+function filterNews() {
+
+    const keyword = search.value.toLowerCase();
+    let count = 0;
+
+    cards.forEach(card => {
+
+        const text = card.innerText.toLowerCase();
+        const category = card.dataset.category;
+
+        const matchText = text.includes(keyword);
+        const matchCategory =
+            currentCategory === "all" ||
+            category === currentCategory;
+
+        if(matchText && matchCategory) {
+            card.style.display = "";
+            count++;
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+    noNews.style.display =
+        count === 0 ? "block" : "none";
+}
+
+search.addEventListener("input", filterNews);
+
+buttons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        buttons.forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        button.classList.add("active");
+
+        currentCategory =
+            button.dataset.category;
+
+        filterNews();
+
+    });
+
+});
+</script>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
